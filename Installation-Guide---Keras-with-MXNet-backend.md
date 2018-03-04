@@ -15,6 +15,8 @@ $ git pull
 
 # Install Keras
 $ sudo python setup.py install
+# OR, using pip
+$ pip install -e .
 
 # Install MXNet
 
