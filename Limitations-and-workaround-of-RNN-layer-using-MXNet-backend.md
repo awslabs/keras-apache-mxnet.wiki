@@ -24,7 +24,7 @@ If your input data is of fixed size, you don’t need to pad the input. Keras wi
 new_x_train = keras.preprocessing.sequence.pad_sequences(old_x_train, maxlen=100)
 ```
 
-1. Build the model by calingl the SimpleRNN/LSTM/GRU layer as shown below:
+2. Build the model by calingl the SimpleRNN/LSTM/GRU layer as shown below:
 
 ```python
 print('Build model...')
@@ -39,7 +39,7 @@ model.compile(loss='categorical_crossentropy', optimizer=optimizer)
 
 ##### len(chars): features size
 
-1. Train the model
+3. Train the model
 
 ```python
 model.fit(new_x_train, y_train, batch_size=128, epochs=60)
