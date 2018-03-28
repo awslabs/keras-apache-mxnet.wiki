@@ -6,7 +6,9 @@ Please provide a Fixed length input dimensions(`input_shape`) and `unroll=True` 
 
 **Solution:** You need to pad the input and transform the variable length data to a fixed length data. One of the possible way to do that is as follows:
 
-`new_x_train = keras.preprocessing.sequence.pad_sequences(old_x_train, maxlen=MAX_LEN_OF_INPUT_SAMPLE_TYPE_INT)`
+```python
+new_x_train = keras.preprocessing.sequence.pad_sequences(old_x_train, maxlen=MAX_LEN_OF_INPUT_SAMPLE_TYPE_INT)
+```
 
 If your input data is of fixed size, you don’t need to pad the input. Keras with MXNet backend requires `input_shape` and `unroll=True` parameters while adding SimpleRNN/LSTM/GRU layer.
 
