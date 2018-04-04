@@ -5,7 +5,7 @@ Note: This is still a work in progress alpha product. We will create a PR with k
 ```
 # Clone Repository
 $ mkdir keras
-$ git clone https://github.com/deep-learning-tools/keras ./keras/
+$ git clone https://github.com/awslabs/keras-apache-mxnet ./keras/
 $ cd keras/
 
 # MXNet backend code is in keras2_mxnet_backend branch. Check it out.
