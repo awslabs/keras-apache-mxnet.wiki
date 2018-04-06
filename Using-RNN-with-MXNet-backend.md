@@ -1,3 +1,5 @@
+# Limitations and workaround of RNN layer using MXNet backend
+
 MXNet backend doesn't support Variable length input in Recurrent Layers. However, there is a workaround to this when using MXNet as backend. Below is one of the approach:
 
 ### 1. Handling Variable Length Input
