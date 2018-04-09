@@ -105,7 +105,7 @@ $  nvidia-smi
 ### Install Keras with MXNet backend
 
 ```bash
-    $ pip install keras-mxnet --user
+    $ pip install git+https://github.com/awslabs/keras-apache-mxnet.git@keras2_mxnet_backend --user
 ```
 
 # 2 Configure Keras backend
