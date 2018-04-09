@@ -18,7 +18,11 @@ Steps involved
 3. Install MXNet - [https://github.com/apache/incubator-mxnet](https://github.com/apache/incubator-mxnet)
 4. Install Keras with MXNet backend - [https://github.com/awslabs/keras-apache-mxnet](https://github.com/awslabs/keras-apache-mxnet)
 
-`Note:` The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
+```
+NOTE 
+
+The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac OS EL Capitan and Sierra.
+```
 
 ## 1.1 CPU Setup
 
@@ -55,13 +59,22 @@ Steps involved
 
 ### Install CUDA and cuDNN
 
+```
+NOTE
+
+If you are running on AWS, you can launch an EC2 instance with AWS Deep Learning Base AMI to get CUDA, cuDNN and other required dependencies pre-configured. Follow the [tutorial here](https://docs.aws.amazon.com/dlami/latest/devguide/tutorial-base.html)
+
+```
 Install the following NVIDIA libraries to setup with GPU support:
 
 1. Install CUDA 9.1 following the NVIDIA's [installation guide](http://docs.nvidia.com/cuda/cuda-installation-guide-linux/).
 2. Install cuDNN 7.1 for CUDA 9.1 following the NVIDIA's [installation guide](https://developer.nvidia.com/cudnn). You may need to register with NVIDIA for downloading the cuDNN library.
 
-**Note:** Make sure to add CUDA install path to `LD_LIBRARY_PATH`.
+```
+NOTE 
 
+Make sure to add CUDA install path to `LD_LIBRARY_PATH`.
+```
 For Example on Ubuntu machine, if you have downloaded CUDA debian package (`cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb`) and cuDNN 7.1 library (`cudnn-9.1-linux-x64-v7.1.tgz`), below are set of commands you run to setup CUDA and cuDNN.
 
 ```bash
@@ -122,6 +135,15 @@ You should set Keras backend to 'mxnet' to run your Keras code with MXNet backen
 
 Open "*~/.keras/keras.json*" file and set "*backend=mxnet*".
 
+```
+NOTE
+
+If you cannot find ~/.keras/keras.json file, just load the Keras library once, to get the config state created. Use the below command.
+
+    $ python
+    >>> import keras as k
+        Using mxnet backend
+```
 # 3 Validate the Installation
 
 You can validate the installation by trying to import Keras in Python terminal and verifying that Keras is using *mxnet* backend.
