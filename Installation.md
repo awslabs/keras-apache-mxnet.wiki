@@ -191,5 +191,5 @@ Congratulations! You have successfully installed Apache MXNet, Keras with MXNet 
 
 * Read the Keras documentation at [Keras.io](https://keras.io/).
 * For more examples explore [keras/examples](https://github.com/awslabs/keras-apache-mxnet/tree/master/examples) directory.
-* Tutorial on how to use multiple GPUs with MXNet backend - [Multi GPU training with Keras and MXNet](https://github.com/awslabs/keras-apache-mxnet/wiki/Using-Keras-with-MXNet-in-Multi-GPU-mode)
+* Tutorial on how to use multiple GPUs with MXNet backend - [Multi-GPU Distributed Training with Keras and Apache MXNet](https://github.com/awslabs/keras-apache-mxnet/wiki/Multi-GPU-Distributed-Training-with-Keras-and-Apache-MXNet)
 
