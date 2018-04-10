@@ -44,7 +44,7 @@ The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac
 `UPDATE - Add keras-mxnet pip after the release`
 
 ```bash
-    $ pip install git+https://github.com/awslabs/keras-apache-mxnet.git@keras2_mxnet_backend --user
+    $ pip install keras-mxnet --pre --user
 ```
 
 ## 1.2 GPU Setup
@@ -118,7 +118,7 @@ $  nvidia-smi
 ### Install Keras with MXNet backend
 
 ```bash
-    $ pip install git+https://github.com/awslabs/keras-apache-mxnet.git@keras2_mxnet_backend --user
+    $ pip install keras-mxnet --pre --user
 ```
 
 # 2 Configure Keras backend
