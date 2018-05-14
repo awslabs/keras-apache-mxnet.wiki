@@ -1,22 +1,28 @@
+# Installation
+
 # Table of Contents
 
 1. [Install Keras with Apache MXNet backend](#1-install-keras-with-apache-mxnet-backend)
     1. [CPU Setup](#11-cpu-setup)
     2. [GPU Setup](#12-gpu-setup)
-2. [Configure Keras backend](#2-configure-keras-backend)
+2. [Configure Keras backend and data_format](#2-configure-keras-backend-and-data_format)
 3. [Validate the Installation](#3-validate-the-installation)
 4. [Train a simple handwritten digit recognition model](#4-train-a-simple-handwritten-digit-recognition-model)
 5. [Next Steps](#5-next-steps) 
 
 # 1 Install Keras with Apache MXNet backend
 
-`Warning` Keras with MXNet backend is still in experimental Beta phase. You can view the detailed list of known issues and unsupported functionalities [here](https://github.com/awslabs/keras-apache-mxnet/issues/18).
+`Warning` Not all Keras operators and functionalities are supported with MXNet backend. You can view the list
+ of known issues and unsupported functionalities [here](https://github.com/awslabs/keras-apache-mxnet/issues/18).
 
 Steps involved
-1. Install Keras dependencies - Numpy and Nose
-2. Install CUDA and cuDNN - This is required only if you are installing on a GPU machine.
-3. Install MXNet - [https://github.com/apache/incubator-mxnet](https://github.com/apache/incubator-mxnet)
-4. Install Keras with MXNet backend - [https://github.com/awslabs/keras-apache-mxnet](https://github.com/awslabs/keras-apache-mxnet)
+1. Install optional Keras dependencies
+* CUDA and cuDNN (required if you plan on running Keras on GPU).
+* HDF5 and [h5py](http://docs.h5py.org/en/latest/build.html) (required if you plan on saving Keras models to disk).
+* graphviz and pydot (used by visualization utilities to plot model graphs).
+
+2. Install MXNet - [https://github.com/apache/incubator-mxnet](https://github.com/apache/incubator-mxnet)
+3. Install Keras with MXNet backend - [https://github.com/awslabs/keras-apache-mxnet](https://github.com/awslabs/keras-apache-mxnet)
 
 ```
 NOTE 
@@ -26,25 +32,32 @@ The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac
 
 ## 1.1 CPU Setup
 
-### Install dependencies
+### Install optional dependencies
 
 ```bash
-    $ pip install numpy --user
-    $ pip install nose --user
-    $ pip install nose-parameterized --user
+    # install python and pip if not already installed
+    $ sudo apt-get update
+    $ sudo apt-get install -y wget python
+    $ wget https://bootstrap.pypa.io/get-pip.py && sudo python get-pip.py
+    # install optional dependencies
+    $ pip install h5py --user
+    $ pip install graphviz --user
+    $ pip install pydot --user
 ```
 ### Install MXNet
 
 ```bash
     $ pip install mxnet --user
 ```
+If you would like to use MXNet with MKL for high performance on CPU, install `mxnet-mkl` with below command.
+```bash
+    $ pip install mxnet-mkl --user
+```
 
 ### Install Keras with MXNet backend
 
-`UPDATE - Add keras-mxnet pip after the release`
-
 ```bash
-    $ pip install keras-mxnet --pre --user
+    $ pip install keras-mxnet --user
 ```
 
 ## 1.2 GPU Setup
@@ -52,9 +65,14 @@ The following installation instructions are tested on Ubuntu 14.04/16.04 and Mac
 ### Install dependencies
 
 ```bash
-    $ pip install numpy --user
-    $ pip install nose --user
-    $ pip install nose-parameterized --user
+    # install python and pip if not already installed
+    $ sudo apt-get update
+    $ sudo apt-get install -y wget python
+    $ wget https://bootstrap.pypa.io/get-pip.py && sudo python get-pip.py
+    # install optional dependencies
+    $ pip install h5py --user
+    $ pip install graphviz --user
+    $ pip install pydot --user
 ```
 
 ### Install CUDA and cuDNN
@@ -75,7 +93,7 @@ NOTE
 
 Make sure to add CUDA install path to `LD_LIBRARY_PATH`.
 ```
-For Example on Ubuntu machine, if you have downloaded CUDA debian package (`cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb`) and cuDNN 7.1 library (`cudnn-9.1-linux-x64-v7.1.tgz`), below are set of commands you run to setup CUDA and cuDNN.
+For example, on Ubuntu machine, if you have downloaded CUDA debian package (`cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb`) and cuDNN 7.1 library (`cudnn-9.1-linux-x64-v7.1.tgz`), below are set of commands you run to setup CUDA and cuDNN.
 
 ```bash
 
@@ -85,20 +103,23 @@ $  sudo apt-get install build-essential
 $  sudo apt-get install linux-headers-$(uname -r)
 #  Assuming you have downloaded CUDA deb package from https://developer.nvidia.com/cuda-downloads
 $  sudo dpkg -i cuda-repo-ubuntu1604-9-1-local_9.1.85-1_amd64.deb
+$  sudo apt-key adv --fetch-keys http://developer.download.nvidia.com/compute/cuda/repos/ubuntu1604/x86_64/7fa2af80.pub
 $  sudo apt-get update
 $  sudo apt-get install cuda
 
-$  export CUDA_HOME=/usr/local/cuda-8.0
-$  PATH=${CUDA_HOME}/bin:${PATH}
-$  export PATH
-$  export LD_LIBRARY_PATH=/usr/local/cuda/lib64/:$LD_LIBRARY_PATH
+$  export CUDA_HOME=/usr/local/cuda
+$  export PATH=${CUDA_HOME}/bin${PATH:+:${PATH}}
+$  export LD_LIBRARY_PATH=${CUDA_HOME}/lib64/:$LD_LIBRARY_PATH
 
-#  Setup cuDNN 7.1 for CUDA 8.0.
-#  Assuming you have registered with NVIDA and downloaded cuDNN 5.1 for CUDA 8 from
-#  https://developer.nvidia.com/compute/machine-learning/cudnn/secure/v7.1.2/prod/9.1_20180316/cudnn-9.1-linux-x64-v7.1
+#  Setup cuDNN 7.1 for CUDA 9.1
+#  Assuming you have registered with NVIDA and downloaded cuDNN 7.1 for CUDA 9.1 from
+#  https://developer.nvidia.com/rdp/cudnn-download
 $  tar -xvzf cudnn-9.1-linux-x64-v7.1.tgz
 $  sudo cp cuda/include/cudnn.h /usr/local/cuda/include/
-$  sudo cp cuda/lib64/* /usr/local/cuda/lib64/
+#  Use cp -a to copy symlink and avoid copying duplicated files 
+$  sudo cp -a cuda/lib64/* /usr/local/cuda/lib64/
+$  sudo chmod a+r /usr/local/cuda/include/cudnn.h
+$  /usr/local/cuda/lib64/libcudnn*
 ```
 
 You can verify your CUDA setup with the following commands.
@@ -118,27 +139,24 @@ $  nvidia-smi
 ### Install Keras with MXNet backend
 
 ```bash
-    $ pip install keras-mxnet --pre --user
+    $ pip install keras-mxnet --user
 ```
 
-# 2 Configure Keras backend
+# 2 Configure Keras backend and data_format
 
-You should set Keras backend to 'mxnet' to run your Keras code with MXNet backend. You can either set the environment variable or edit the keras config file.
+When you install the `keras-mxnet`, by default, the following values are set.
 
-`Option 1` Set the environment variable
-
-```bash
-    $ export KERAS_BACKEND=mxnet
+```json
+backend: mxnet
+data_format: channels_last
 ```
 
-`Option 2` Edit the keras config file
-
-Open "*~/.keras/keras.json*" file and set "*backend=mxnet*".
+We strongly recommend changing the data_format to `channels_first`. MXNet is significantly faster on 'channels_first' data. Default is set to 'channels_last' with an objective to be compatible with majority of existing users of Keras. See [performance tips guide](performance_guide.md) for more details.
 
 ```
 NOTE
 
-If you cannot find ~/.keras/keras.json file, just load the Keras library once, to get the config state created. Use the below command.
+If you cannot find ~/.keras/keras.json file, just load the Keras library once to get the config state created. 
 
     $ python
     >>> import keras as k
@@ -147,7 +165,7 @@ If you cannot find ~/.keras/keras.json file, just load the Keras library once, t
 # 3 Validate the Installation
 
 You can validate the installation by trying to import Keras in Python terminal and verifying that Keras is using *mxnet* backend.
- 
+
 ```bash
     $ python
     >>> import keras as k
@@ -159,14 +177,14 @@ Next, get hands-on by training a simple Multi Layer Perceptron (MLP) model for h
 
 In this section, to verify the installation, let us get more hands on training a simple Multi Layer Perceptron (MLP) model for handwritten digit recognition using MNIST dataset.
 
-awslabs/keras-apache-mxnet repository already consists of code to train the model. For simplicity, we only submit the model training job as a black box to see the training in action and do not focus on teaching what the model does.
+[awslabs/keras-apache-mxnet/examples](https://github.com/awslabs/keras-apache-mxnet/tree/master/examples) already consists of code to train the model. For simplicity, we only submit the model training job as a black box to see the training in action and do not focus on teaching what the model does.
 
 ```bash
-    # Download the dmlc/keras code base.
+    # Clone the awslabs/keras-apache-mxnet repository.
     $ git clone --recursive https://github.com/awslabs/keras-apache-mxnet
 
     # Launch the model training job.
-    $ python keras/examples/mnist_mlp.py
+    $ python keras-apache-mxnet/examples/mnist_mlp.py
 ```
 Your output should look something like below.
 
@@ -213,5 +231,5 @@ Congratulations! You have successfully installed Apache MXNet, Keras with MXNet 
 
 * Read the Keras documentation at [Keras.io](https://keras.io/).
 * For more examples explore [keras/examples](https://github.com/awslabs/keras-apache-mxnet/tree/master/examples) directory.
-* Tutorial on how to use multiple GPUs with MXNet backend - [Multi-GPU Distributed Training with Keras and Apache MXNet](https://github.com/awslabs/keras-apache-mxnet/wiki/Multi-GPU-Distributed-Training-with-Keras-and-Apache-MXNet)
-
+* Tutorial on how to use multiple GPUs with MXNet backend - [Multi-GPU Distributed Training with Keras and Apache MXNet](multi_gpu_trainig.md)
+* Tips for high performance with Keras-MXNet - [Performance Guide for MXNet Backend](performance_guide.md)
