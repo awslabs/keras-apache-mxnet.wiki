@@ -10,6 +10,7 @@
 4. Supports [exporting native MXNet Model from Keras-MXNet](https://github.com/awslabs/keras-apache-mxnet/blob/master/docs/mxnet_backend/save_mxnet_model.md) trained model. Enabling faster research with Keras interface and high performance, large scale inference in production with the native MXNet engine. You can use all language bindings of MXNet (Scala/Python/Julia/R/Perl) for inference on the exported model.
 5. Add [Keras benchmarking utility](https://github.com/awslabs/keras-apache-mxnet/tree/master/benchmark#setup) for performing CNN and RNN benchmarks with standard networks and datasets. Supports benchmarking on CPU, one GPU and multi-GPU distributed training. 
 6. Add [keras.utils.to_channels_first()](https://github.com/awslabs/keras-apache-mxnet/blob/master/keras/utils/np_utils.py#L55) for easy conversion of channels_last data to channels_first.
+7. PyPi package for keras-mxnet. `pip install keras-mxnet`.
 
 ## Performance
 
