@@ -40,7 +40,7 @@
 Thanks to all the contributors for their contributions in this release:
 @sandeep-krishnamurthy, @jiajiechen, @karan6181, @roywei, @kalyc
 
-Thanks to [Keras1.2-MXNet](https://github.com/dmlc/keras) @howard0su, @yajiedesign, @piiswrong, @kevinthesun contributors.
+Thanks to [Keras1.2-MXNet](https://github.com/dmlc/keras) contributors @howard0su, @yajiedesign, @piiswrong, @kevinthesun.
 
 ## Other Resources and Getting Started
 
