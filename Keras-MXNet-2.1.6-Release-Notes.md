@@ -1,5 +1,3 @@
-**<< DRAFT >>**
-
 # Keras-MXNet 2.1.6 Release Notes
 
 ## Highlights
