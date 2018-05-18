@@ -21,19 +21,19 @@
 ## Unsupported Functionalities
 
 1. RNN with Keras-MXNet is experimental and do not support `variable length inputs` and `unroll=False`. You need to pad input sequences to make it static length and provide `input_length` and set `unroll=True`. See [using RNN with Keras-MXNet tutorial](https://github.com/awslabs/keras-apache-mxnet/blob/master/docs/mxnet_backend/using_rnn_with_mxnet_backend.md) for more details.
-2. Cross backend models are not supported. Training with TensorFlow backend and loading the Keras model with MXNet backend is not supported.
+2. `depthwise_conv2d` and `separable_conv2d` operators are not supported.
 3. 18 Keras operators are not supported with MXNet backend. Update operators, symbolic gradient, local_conv1d, local_conv2d, higher order functions, other operator liks cumsum, cumprod, stack, ctc and more. See [Operators missing with MXNet backend Github Issue](https://github.com/awslabs/keras-apache-mxnet/issues/18) for more details.
 4. Sparse Tensors are not supported with MXNet backend in this release.
 5. Unsupported [keras/examples list](https://github.com/awslabs/keras-apache-mxnet/issues/79).
+6. Cross backend models are not supported. Training with TensorFlow backend and loading the Keras model with MXNet backend is not supported.
 
 ## Known Issues
 
 1. MXNet backend performance significantly drops with `channels_last` image_data_format. It is highly recommended to user `channels_first` image_data_format. See [performance guide](https://github.com/awslabs/keras-apache-mxnet/blob/master/docs/mxnet_backend/performance_guide.md#channels-first-image-data-format-for-cnn) for more details.
 2. MXNet backend do not support `boolean`. For example, `in_topk` operator with MXNet backend uses `0/1` instead of boolean. [Issue](https://github.com/awslabs/keras-apache-mxnet/issues/17)
 3. `depthwise_conv2d` supports `depth_multiplier=1` only. [Issue](https://github.com/awslabs/keras-apache-mxnet/issues/100)
-4. `separable_conv2d` supports `stride=(1,1)` and `depth_multiplier=1` only. [Issue](https://github.com/awslabs/keras-apache-mxnet/issues/100)
-5. LSTM layer fails if dropout is used. [Issue](https://github.com/awslabs/keras-apache-mxnet/issues/60)
-6. Models with Custom Loss are not serializable. [Issue](https://github.com/awslabs/keras-apache-mxnet/issues/25)
+4. LSTM layer fails if dropout is used. [Issue](https://github.com/awslabs/keras-apache-mxnet/issues/60)
+5. Models with Custom Loss are not serializable. [Issue](https://github.com/awslabs/keras-apache-mxnet/issues/25)
 
 ## Contributions
 
